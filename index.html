@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Royale Parfum — Boutique de parfums orientaux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@500;700;800&family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+      :root{
+        --noir-profond:#0E0D12;
+        --or-principal:#D4AF37;
+        --or-brillant:#FFD700;
+        --bleu-nuit:#EEEEEE;
+        --bleu-roi:#F1F1F1;
+        --blanc-casse:#FFFFFF;
+        --gris-luxe:#2C2C2C;
+        --glass-bg:rgba(255,255,255,0.75);
+        --glass-border:rgba(0,0,0,0.06);
+        --rp-gold-soft:rgba(212,175,55,0.25);
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        font-family:Poppins,Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+        color:var(--blanc-casse);
+        background:radial-gradient(1200px 700px at 20% 0%, #0a0a16 0%, var(--noir-profond) 40%, #070712 100%);
+      }
+      a{text-decoration:none;color:inherit}
+      img{display:block;max-width:100%}
+      .container{max-width:1200px;margin:0 auto;padding:0 20px}
+      .brand{
+        display:flex;align-items:center;gap:12px;font-family:"Playfair Display",serif;letter-spacing:2px
+      }
+      .brand .medal{
+        width:40px;height:40px;border-radius:50%;
+        background-image:conic-gradient(from 0deg, var(--or-brillant), var(--or-principal), #b8922a, var(--or-principal), var(--or-brillant));
+        box-shadow:0 0 18px rgba(242,214,117,0.35), inset 0 0 14px rgba(8,8,16,0.6);
+        display:flex;align-items:center;justify-content:center;
+        color:#1b1505;font-weight:800;font-size:18px
+      }
+      .brand .name{font-weight:800;font-size:16px}
+      header{
+        position:fixed;top:0;left:0;right:0;z-index:1000;
+        background:linear-gradient(to bottom, rgba(8,8,16,0.85), rgba(8,8,16,0.55));
+        backdrop-filter:saturate(140%) blur(10px);
+        border-bottom:1px solid var(--glass-border);
+        transition:all .25s ease
+      }
+      header.scrolled{
+        background:rgba(8,8,16,0.9);
+        box-shadow:0 10px 30px rgba(201,168,76,0.15)
+      }
+      .nav{
+        display:flex;align-items:center;justify-content:space-between;padding:12px 0
+      }
+      .nav-links{
+        display:flex;gap:20px;font-weight:600
+      }
+      .nav-links a{
+        padding:8px 12px;border-radius:8px;transition:all .2s ease
+      }
+      .nav-links a:hover{
+        background:rgba(33,48,40,0.35);
+        box-shadow:0 0 0 1px rgba(192,122,67,0.25) inset, 0 0 12px rgba(192,122,67,0.15)
+      }
+      .actions{display:flex;align-items:center;gap:16px}
+      .cart{
+        position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;
+        background:rgba(21,21,35,0.6);border:1px solid var(--glass-border)
+      }
+      .cart i{color:var(--or-brillant)}
+      .cart .badge{
+        position:absolute;top:-4px;right:-4px;background:crimson;color:white;border-radius:999px;padding:2px 7px;font-size:12px;font-weight:700;border:2px solid #1b1b2b
+      }
+      .hamburger{
+        width:40px;height:40px;border-radius:10px;border:1px solid var(--glass-border);
+        background:rgba(21,21,35,0.6);display:none;align-items:center;justify-content:center;color:var(--or-brillant)
+      }
+      .mobile-menu{
+        display:none;flex-direction:column;gap:10px;padding:12px 0
+      }
+      .mobile-open .mobile-menu{display:flex}
+      @media (max-width:900px){
+        .nav-links{display:none}
+        .hamburger{display:flex}
+      }
+      .hero{
+        position:relative;min-height:92vh;display:flex;align-items:center;
+        background:linear-gradient(180deg, #0a0a13 0%, #0b0f25 35%, var(--bleu-nuit) 100%);
+      }
+      .hero::before{
+        content:"";position:absolute;inset:0;
+        background:linear-gradient(135deg, rgba(21,33,27,.9) 20%, rgba(10,11,19,.8) 60%);
+        clip-path:polygon(0 0, 65% 0, 48% 100%, 0% 100%);
+        pointer-events:none
+      }
+      .hero::after{
+        content:"";position:absolute;right:0;top:0;bottom:0;width:10px;
+        background:linear-gradient(180deg, var(--or-brillant), var(--or-principal));
+        box-shadow:0 0 30px rgba(201,168,76,.25);
+        transform:translateX(-2px)
+      }
+      .hero .wrap{z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+      @media (max-width:1000px){.hero .wrap{grid-template-columns:1fr}}
+      .hero-copy{padding:20px}
+      .hero-visual{display:flex;align-items:center;justify-content:center;padding:37px}
+      .visual-card{
+        width:min(520px,86vw);aspect-ratio:3/4;border-radius:20px;
+        background:linear-gradient(160deg, rgba(33,48,40,.28), rgba(12,12,22,.82));
+        border:1px solid rgba(70,70,90,.45);
+        box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(192,122,67,.25);
+        position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center
+      }
+      .visual-card::before{
+        content:"";position:absolute;top:0;left:0;right:0;height:14px;
+        background:linear-gradient(90deg, var(--or-brillant), var(--or-principal));
+        opacity:.9
+      }
+      .visual-mark{
+        font-family:"Playfair Display",serif;font-weight:800;font-size:46px;letter-spacing:3px;
+        color:transparent;background:linear-gradient(180deg,var(--or-brillant),var(--or-principal));-webkit-background-clip:text;background-clip:text;
+        filter:drop-shadow(0 10px 20px rgba(201,168,76,.2))
+      }
+      .visual-sub{position:absolute;bottom:18px;left:18px;font-family:"Cormorant Garamond",serif;opacity:.85}
+      .title{
+        font-family:"Playfair Display",serif;font-weight:800;font-size:48px;margin:0 0 14px;
+        color:transparent;background:linear-gradient(180deg, var(--or-brillant), var(--or-principal));-webkit-background-clip:text;background-clip:text
+      }
+      .subtitle{
+        font-family:"Cormorant Garamond",serif;font-size:22px;color:#d9d3c5;opacity:.9;margin-bottom:28px
+      }
+      .cta{display:flex;gap:14px;flex-wrap:wrap}
+      .btn{
+        display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;font-weight:700;letter-spacing:.5px;transition:all .2s ease
+      }
+      .btn-gold{
+        color:#1b1505;background:var(--or-principal);
+        box-shadow:0 10px 20px rgba(201,168,76,.2)
+      }
+      .btn-gold:hover{filter:brightness(1.05) saturate(1.02)}
+      .btn-outline{
+        color:var(--blanc-casse);background:rgba(26,46,122,0.2);border:1px solid var(--glass-border)
+      }
+      .kpis{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+      .kpis .chip{
+        display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+        border:1px solid rgba(70,70,90,.45);background:rgba(21,21,35,.5);font-size:13px
+      }
+      section{padding:80px 0}
+      .section-title{
+        font-family:"Playfair Display",serif;font-size:32px;font-weight:800;margin:0 0 10px;color:transparent;
+        background:linear-gradient(180deg, var(--or-brillant), var(--or-principal));-webkit-background-clip:text;background-clip:text
+      }
+      .section-sub{font-family:"Cormorant Garamond",serif;color:#dbd5c7;opacity:.85;margin-bottom:26px}
+      .collections{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+      @media (max-width:900px){.collections{grid-template-columns:1fr}}
+      .card{
+        position:relative;border-radius:18px;padding:24px;overflow:hidden;
+        background:rgba(18,18,24,.65);
+        border:1px solid rgba(70,70,90,.35);
+        backdrop-filter:saturate(130%) blur(6px);
+        transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease
+      }
+      .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.35);border-color:rgba(201,168,76,.45)}
+      .card .icon{font-size:28px;color:var(--or-brillant);margin-bottom:10px}
+      .card.blue{background:linear-gradient(180deg, rgba(33,48,40,.35), rgba(8,8,16,.6))}
+      .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+      .filter{
+        padding:8px 14px;border-radius:999px;border:1px solid var(--glass-border);
+        background:rgba(21,21,35,.6);font-weight:600;cursor:pointer
+      }
+      .filter.active{background:linear-gradient(180deg,var(--or-brillant),var(--or-principal));color:#1b1505;box-shadow:0 10px 20px rgba(201,168,76,.2)}
+      .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+      @media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+      @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:600px){.grid{grid-template-columns:1fr}}
+      .product{
+        border-radius:16px;overflow:hidden;background:rgba(15,15,26,.7);border:1px solid var(--glass-border);
+        display:flex;flex-direction:column;transition:transform .2s ease, box-shadow .2s ease
+      }
+      .product:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(201,168,76,.1)}
+      .thumb{
+        position:relative;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;
+        background:linear-gradient(180deg, #121814, #0a0a16);
+      }
+      .thumb .placeholder{
+        width:70%;height:70%;border-radius:12px;background:rgba(33,48,40,.18);
+        border:1px solid rgba(70,70,90,.45);
+        display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:22px;color:#e9e4d6
+      }
+      .badge{
+        position:absolute;top:10px;left:10px;background:transparent;color:var(--or-brillant);
+        padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid var(--or-principal)
+      }
+      .badge.blue{left:auto;right:10px;background:transparent;color:#cfe1ff;border-color:#335bd6}
+      .badge.red{background:crimson;color:white;border-color:#600a17}
+      .badge.green{background:#2bbf6b;color:#081208;border-color:#0c6b35}
+      .info{padding:12px 14px;display:grid;gap:6px}
+      .name{font-family:"Playfair Display",serif;font-size:18px;font-weight:700}
+      .meta{display:flex;align-items:center;gap:10px;color:#d7d2c7;font-size:13px}
+      .price{display:flex;align-items:center;gap:8px;font-weight:800}
+      .price .old{color:#c9c1ae;text-decoration:line-through;opacity:.7}
+      .actions-row{display:flex;gap:10px;margin-top:8px}
+      .btn-small{padding:8px 12px;border-radius:10px;font-weight:700;border:1px solid var(--glass-border);background:rgba(21,21,35,.6)}
+      .btn-small.gold{background:linear-gradient(180deg,var(--or-brillant),var(--or-principal));color:#1b1505}
+      .modal{
+        position:fixed;inset:0;background:rgba(4,4,10,.6);display:none;align-items:center;justify-content:center;z-index:2000
+      }
+      .modal.open{display:flex}
+      .modal .panel{
+        width:min(980px,92vw);border-radius:18px;overflow:hidden;background:rgba(12,12,22,.8);
+        border:1px solid var(--glass-border);backdrop-filter:saturate(140%) blur(10px);
+        transform:translateY(10px);opacity:0;animation:rise .25s ease forwards
+      }
+      @keyframes rise{to{transform:translateY(0);opacity:1}}
+      .panel-content{display:grid;grid-template-columns:1fr 1fr}
+      @media (max-width:900px){.panel-content{grid-template-columns:1fr}}
+      .panel-left{aspect-ratio:3/4;background:linear-gradient(180deg,#121814,#0a0a16);display:flex;align-items:center;justify-content:center}
+      .panel-right{padding:20px;display:grid;gap:12px}
+      .tags{display:flex;gap:8px;flex-wrap:wrap}
+      .tag{padding:6px 10px;border-radius:999px;background:rgba(33,48,40,.25);border:1px solid var(--glass-border);font-size:12px}
+      .qty{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--glass-border);border-radius:10px;padding:8px;background:rgba(21,21,35,.6)}
+      .qty button{background:none;border:none;color:var(--or-brillant);font-weight:800;font-size:18px}
+      .why{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+      @media (max-width:900px){.why{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:600px){.why{grid-template-columns:1fr}}
+      .why .item{border:1px solid var(--glass-border);border-radius:14px;background:rgba(21,21,35,.6);padding:18px;display:grid;gap:6px;text-align:center}
+      .why .item i{color:var(--or-brillant);font-size:22px}
+      .contact{background:linear-gradient(180deg, rgba(33,48,40,.35), rgba(8,8,16,.6))}
+      .contact .buttons{display:flex;gap:12px;flex-wrap:wrap}
+      .contact .buttons .btn{flex:1;min-width:220px;justify-content:center}
+      footer{padding:40px 0;border-top:1px solid var(--glass-border);background:rgba(10,10,18,.75)}
+      .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+      @media (max-width:900px){.footer-grid{grid-template-columns:1fr}}
+      .legal{opacity:.7;margin-top:12px}
+
+      body{
+        background:var(--blanc-casse);
+        color:var(--gris-luxe);
+      }
+      header{
+        position:sticky;
+        top:0;
+        background:rgba(255,255,255,0.92);
+        border-bottom:1px solid rgba(0,0,0,0.06);
+      }
+      header.scrolled{
+        background:rgba(255,255,255,0.96);
+        box-shadow:0 10px 30px rgba(0,0,0,0.08)
+      }
+      .brand{letter-spacing:1px}
+      .brand .medal{
+        background-image:none;
+        background:var(--noir-profond);
+        color:var(--or-principal);
+        box-shadow:none;
+        border:1px solid var(--rp-gold-soft)
+      }
+      .brand .name{color:var(--noir-profond)}
+      .cart{
+        background:rgba(255,255,255,0.9);
+        border:1px solid rgba(0,0,0,0.08)
+      }
+      .cart i{color:var(--noir-profond)}
+      .cart .badge{border-color:var(--blanc-casse)}
+      .hamburger{
+        background:rgba(255,255,255,0.9);
+        border:1px solid rgba(0,0,0,0.08);
+        color:var(--noir-profond)
+      }
+      .nav-links a{color:#6B6B6B;text-transform:uppercase;font-size:12px;letter-spacing:1px}
+      .nav-links a:hover{background:rgba(0,0,0,0.04);box-shadow:none}
+      .promo-bar{
+        background:var(--noir-profond);
+        color:var(--blanc-casse);
+        font-size:13px;
+      }
+      .promo-bar .container{display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+      .promo-bar strong{color:var(--or-brillant)}
+      .promo-actions{display:flex;gap:12px;align-items:center}
+      .promo-actions a{color:var(--blanc-casse);opacity:.9}
+      .promo-actions a:hover{opacity:1}
+
+      .hero{
+        background:linear-gradient(180deg, var(--bleu-nuit) 0%, var(--blanc-casse) 70%);
+        min-height:86vh;
+      }
+      .hero::before,.hero::after{display:none}
+      .title{
+        font-family:Poppins,Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+        color:var(--noir-profond);
+        background:none;
+        font-size:clamp(28px, 5.6vw, 46px);
+        line-height:1.12;
+      }
+      .subtitle{color:#6B6B6B;font-size:clamp(16px, 2.5vw, 20px);line-height:1.5}
+      .kpis .chip{
+        background:rgba(255,255,255,0.9);
+        border:1px solid rgba(0,0,0,0.08)
+      }
+      .btn{border-radius:0}
+      .btn-gold{
+        background:var(--or-principal);
+        color:var(--blanc-casse);
+        box-shadow:none
+      }
+      .btn-outline{
+        background:transparent;
+        border:1px solid rgba(0,0,0,0.12);
+        color:var(--noir-profond)
+      }
+      .visual-card{
+        background:var(--blanc-casse);
+        border:1px solid rgba(0,0,0,0.08);
+        box-shadow:0 24px 60px rgba(0,0,0,.12);
+      }
+      .visual-card::before{height:6px}
+      .visual-mark{filter:none}
+      .visual-sub{color:#6B6B6B}
+
+      @media (max-width: 720px){
+        .promo-bar .container{flex-direction:column;align-items:flex-start;gap:8px}
+        .promo-actions{gap:14px;flex-wrap:wrap}
+
+        .hero{min-height:auto;padding:40px 0 26px}
+        .hero .wrap{gap:16px}
+        .hero-copy{padding:0;text-align:left}
+        .hero-visual{padding:0}
+        .visual-card{width:100%;aspect-ratio:16/10;border-radius:14px}
+        .visual-mark{font-size:34px}
+        .visual-sub{left:14px;bottom:12px;font-size:15px}
+
+        .cta{flex-direction:column}
+        .cta .btn{width:100%;justify-content:center}
+        .kpis{gap:10px}
+        .kpis .chip{width:100%;justify-content:flex-start}
+      }
+
+      section{padding:70px 0}
+      .section-title{
+        font-family:Poppins,Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+        color:var(--noir-profond);
+        background:none;
+      }
+      .section-sub{color:#6B6B6B}
+
+      .card{
+        background:var(--blanc-casse);
+        border:1px solid rgba(0,0,0,0.08);
+        backdrop-filter:none
+      }
+      .card.blue{background:var(--blanc-casse)}
+      .card:hover{box-shadow:0 20px 60px rgba(0,0,0,0.12)}
+
+      .filters{gap:8px}
+      .filter{
+        border-radius:0;
+        border:1px solid rgba(0,0,0,0.08);
+        background:var(--blanc-casse);
+        color:var(--noir-profond)
+      }
+      .filter.active{
+        background:var(--or-principal);
+        color:var(--blanc-casse);
+        box-shadow:none
+      }
+
+      .product{
+        background:var(--blanc-casse);
+        border:1px solid rgba(0,0,0,0.08)
+      }
+      .thumb{
+        background:linear-gradient(180deg, #ffffff, #f6f6f6);
+      }
+      .thumb .placeholder{
+        background:linear-gradient(135deg, rgba(212,175,55,.18), rgba(14,13,18,.06));
+        border:1px solid rgba(0,0,0,0.08);
+        color:var(--noir-profond)
+      }
+      .thumb .badge{display:none}
+      .meta{color:#6B6B6B}
+      .price{color:var(--noir-profond)}
+      .btn-small{border-radius:0;background:transparent;border:1px solid rgba(0,0,0,0.12)}
+      .btn-small.gold{background:var(--or-principal);border-color:var(--or-principal);color:var(--blanc-casse)}
+
+      .modal{background:rgba(0,0,0,0.5)}
+      .modal .panel{background:var(--blanc-casse);border:1px solid rgba(0,0,0,0.12)}
+      .panel-left{background:linear-gradient(180deg, #ffffff, #f6f6f6)}
+      .tag{background:rgba(0,0,0,0.04);border:1px solid rgba(0,0,0,0.08);color:var(--noir-profond)}
+      .qty{background:transparent}
+
+      .why .item{
+        background:var(--blanc-casse);
+        border:1px solid rgba(0,0,0,0.08)
+      }
+      .why .item i{color:var(--or-principal)}
+
+      .contact{
+        background:var(--bleu-roi);
+      }
+      footer{
+        background:var(--blanc-casse);
+        border-top:1px solid rgba(0,0,0,0.08)
+      }
+      footer strong{color:var(--noir-profond)}
+    </style>
+  </head>
+  <body>
+    <header id="header">
+      <div class="promo-bar">
+        <div class="container">
+          <div>Promotions • Jusqu’à <strong>-30%</strong> sur une sélection — quantités limitées</div>
+          <div class="promo-actions">
+            <a href="https://wa.me/33695747500" target="_blank">WhatsApp</a>
+            <a href="#catalogue">Voir les offres</a>
+          </div>
+        </div>
+      </div>
+      <div class="container nav">
+        <div class="brand">
+          <div class="medal">RP</div>
+          <div class="name">ROYALE PARFUM</div>
+        </div>
+        <nav class="nav-links">
+          <a href="#accueil">Accueil</a>
+          <a href="#catalogue">Boutique</a>
+          <a href="#catalogue" data-jump="new">Nouveautés</a>
+          <a href="#why">Services</a>
+          <a href="#contact">Contact</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="actions">
+          <div class="cart" id="cart">
+            <i class="fa-solid fa-shopping-cart"></i>
+            <span class="badge" id="cart-count">0</span>
+          </div>
+          <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+      <div class="container mobile-menu" id="mobileMenu">
+        <a href="#accueil">Accueil</a>
+        <a href="#catalogue">Boutique</a>
+        <a href="#catalogue" data-jump="new">Nouveautés</a>
+        <a href="#why">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="accueil">
+        <div class="container wrap">
+          <div class="hero-copy">
+            <h1 class="title">Parfums de Dubaï & Fragrances de Luxe</h1>
+            <p class="subtitle">Créez votre signature, vivez votre style. Une sélection orientale, oud & musc, à prix justes.</p>
+            <div class="cta">
+              <a class="btn btn-gold" href="#catalogue">Explorer la Boutique</a>
+              <a class="btn btn-outline" href="https://wa.me/33695747500" target="_blank">Commander sur WhatsApp</a>
+            </div>
+            <div class="kpis">
+              <div class="chip"><i class="fa-solid fa-certificate" style="color:var(--or-principal)"></i> Authentique & certifié</div>
+              <div class="chip"><i class="fa-solid fa-truck" style="color:var(--or-principal)"></i> Livraison rapide</div>
+              <div class="chip"><i class="fa-solid fa-lock" style="color:var(--or-principal)"></i> Paiement sécurisé</div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="visual-card">
+              <div class="visual-mark">RP</div>
+              <div class="visual-sub">Ajoutez ici votre image produit (bouteille)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="collections">
+        <div class="container">
+          <h2 class="section-title">Les Incontournables Royale Parfum</h2>
+          <p class="section-sub">Une sélection courte, efficace, masculine</p>
+          <div class="collections">
+            <div class="card blue">
+              <div class="icon"></div>
+              <h3 class="name">Oud & Bois</h3>
+              <p>Accords puissants, signature profonde, sillage long.</p>
+              <div class="actions-row">
+                <a class="btn btn-gold" href="#catalogue">Découvrir</a>
+              </div>
+            </div>
+            <div class="card">
+              <div class="icon"></div>
+              <h3 class="name">Musc & Ambre</h3>
+              <p>Élégance, chaleur ambrée, muscs nets et modernes.</p>
+              <div class="actions-row">
+                <a class="btn btn-gold" href="#catalogue">Découvrir</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalogue">
+        <div class="container">
+          <h2 class="section-title">Catalogue</h2>
+          <p class="section-sub">Parfums orientaux de Dubaï</p>
+          <div class="filters" id="filters">
+            <button class="filter active" data-filter="all">Tous</button>
+            <button class="filter" data-filter="new">Nouveautés</button>
+            <button class="filter" data-filter="promo">Promos</button>
+          </div>
+          <div class="grid" id="grid"></div>
+        </div>
+      </section>
+
+      <section id="why">
+        <div class="container">
+          <h2 class="section-title">Pourquoi nous choisir</h2>
+          <div class="why">
+            <div class="item"><i class="fa-solid fa-globe"></i><div>Parfums authentiques de Dubaï</div></div>
+            <div class="item"><i class="fa-solid fa-certificate"></i><div>Revendeur officiel certifié</div></div>
+            <div class="item"><i class="fa-solid fa-truck-fast"></i><div>Livraison rapide & sécurisée</div></div>
+            <div class="item"><i class="fa-solid fa-comments"></i><div>Service client WhatsApp réactif</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="container">
+          <h2 class="section-title">Prêt à commander ?</h2>
+          <p class="section-sub">Réponse garantie sous 24h</p>
+          <div class="buttons">
+            <a class="btn btn-gold" href="https://wa.me/33695747500" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            <a class="btn btn-outline" href="https://www.snapchat.com/add/royale_parfum42" target="_blank"><i class="fa-brands fa-snapchat"></i> Snapchat</a>
+            <a class="btn btn-outline" href="#" target="_blank"><i class="fa-brands fa-tiktok"></i> TikTok Shop</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="container">
+          <h2 class="section-title">FAQs</h2>
+          <p class="section-sub">Infos rapides avant de commander</p>
+          <div class="card">
+            <details>
+              <summary><strong>Quels types de parfums propose Royale Parfum ?</strong></summary>
+              <div style="margin-top:10px;color:#6B6B6B">Une sélection orientale inspirée de Dubaï, avec des signatures oud, ambrées et musquées, pensées pour un sillage masculin et élégant.</div>
+            </details>
+            <details style="margin-top:14px">
+              <summary><strong>Les produits sont-ils authentiques ?</strong></summary>
+              <div style="margin-top:10px;color:#6B6B6B">Oui, nous privilégions des références traçables et une sélection rigoureuse. Contactez-nous sur WhatsApp pour tout besoin de précision.</div>
+            </details>
+            <details style="margin-top:14px">
+              <summary><strong>Comment passer commande ?</strong></summary>
+              <div style="margin-top:10px;color:#6B6B6B">Vous pouvez commander via WhatsApp, Snapchat ou TikTok Shop. Le bouton WhatsApp dans la fiche produit prépare automatiquement votre message.</div>
+            </details>
+            <details style="margin-top:14px">
+              <summary><strong>Quels délais de réponse ?</strong></summary>
+              <div style="margin-top:10px;color:#6B6B6B">Réponse sous 24h maximum. WhatsApp reste le canal le plus rapide.</div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <div class="brand">
+            <div class="medal">RP</div>
+            <div class="name">ROYALE PARFUM</div>
+          </div>
+          <div class="legal">© 2025 Royale Parfum — Tous droits réservés</div>
+        </div>
+        <div>
+          <strong>Sélections</strong>
+          <div><a href="#collections">Découvrir</a></div>
+        </div>
+        <div>
+          <strong>Réseaux</strong>
+          <div><a href="https://wa.me/33695747500" target="_blank">WhatsApp</a></div>
+          <div><a href="https://www.snapchat.com/add/royale_parfum42" target="_blank">Snapchat</a></div>
+          <div><a href="#" target="_blank">TikTok Shop</a></div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="modal">
+      <div class="panel">
+        <div class="panel-content">
+          <div class="panel-left"><div class="placeholder" id="mImg">RP</div></div>
+          <div class="panel-right">
+            <h3 class="name" id="mName"></h3>
+            <div class="meta" id="mMeta"></div>
+            <div class="price" id="mPrice"></div>
+            <div id="mDesc"></div>
+            <div class="tags" id="mNotes"></div>
+            <div class="tags" id="mFamily"></div>
+            <div class="qty">
+              <button id="qtyMinus" aria-label="Retirer">−</button>
+              <span id="qtyVal">1</span>
+              <button id="qtyPlus" aria-label="Ajouter">+</button>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-gold" id="mWhats" target="_blank"><i class="fa-brands fa-whatsapp"></i> Commander sur WhatsApp</a>
+              <button class="btn btn-outline" id="mAdd"><i class="fa-solid fa-cart-plus"></i> Ajouter</button>
+              <button class="btn btn-outline" id="mClose">Fermer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const D = [
+        {id:"oud-royal",name:"Oud Royal",collection:"royale",price:120,volume:"100ml",family:"Boisé/Oud",
+         desc:"Un sillage noble et profond. Oud majestueux, épices riches, empreinte impériale.",
+         notes:{top:["Safran","Rose"],heart:["Oud","Patchouli"],base:["Ambre","Musc"]},new:false,promo:false},
+        {id:"sultan-noir",name:"Sultan Noir",collection:"royale",price:85,volume:"50ml",family:"Oriental",
+         desc:"Puissance sombre et raffinée. Résines orientales et bois précieux.",
+         notes:{top:["Encens","Poivre"],heart:["Cuir","Oud"],base:["Ambre","Vanille"]},new:true,promo:false},
+        {id:"emir-bleu",name:"Émir Bleu",collection:"etoilee",price:95,promoPrice:79,volume:"100ml",family:"Ambré",
+         desc:"Éclat nocturne. Ambre lumineux et notes bleues fraîches.",
+         notes:{top:["Bergamote","Lavande"],heart:["Ambre","Iris"],base:["Bois de cèdre","Musc"]},new:false,promo:true},
+        {id:"nuit-dor",name:"Nuit d'Or",collection:"etoilee",price:65,volume:"50ml",family:"Musqué",
+         desc:"Velours doré. Muscs sensuels et éclats ambrés aux reflets nocturnes.",
+         notes:{top:["Mandarine","Cardamome"],heart:["Musc blanc","Jasmin"],base:["Ambre","Bois de santal"]},new:false,promo:false},
+        {id:"prince-oud",name:"Prince Oud",collection:"royale",price:110,promoPrice:99,volume:"100ml",family:"Boisé/Oud",
+         desc:"Signature royale. Oud somptueux, cœur épicé, base ambrée addictive.",
+         notes:{top:["Safran","Noix de muscade"],heart:["Oud","Rose damascène"],base:["Ambre","Benjoin"]},new:false,promo:true},
+        {id:"al-zahra",name:"Al Zahra",collection:"etoilee",price:45,volume:"50ml",family:"Oriental",
+         desc:"Éclat de nuit. Fleur épicée, douceur orientale et halo ambré.",
+         notes:{top:["Gingembre","Citron"],heart:["Rose","Épices"],base:["Ambre","Musc"]},new:true,promo:false},
+        {id:"dune-emir",name:"Dune Émir",collection:"royale",price:35,volume:"50ml",family:"Ambré",
+         desc:"Souffle du désert. Sable chaud, ambre doré, horizon infini.",
+         notes:{top:["Cumin","Carvi"],heart:["Ambre","Myrrhe"],base:["Cèdre","Musc"]},new:false,promo:false},
+        {id:"bleu-nuit",name:"Bleu Nuit",collection:"etoilee",price:89,volume:"100ml",family:"Musqué",
+         desc:"Fraîcheur nocturne sur un tapis de muscs élégants.",
+         notes:{top:["Menthe","Citron"],heart:["Muguet","Musc"],base:["Santal","Ambre gris"]},new:false,promo:false}
+        ,
+        {id:"noir-majeste",name:"Noir Majesté",collection:"royale",price:99,volume:"100ml",family:"Oriental",
+         desc:"Accords sombres et distingués. Épices sèches, bois nobles, aura royale.",
+         notes:{top:["Poivre noir","Cardamome"],heart:["Encens","Cuir"],base:["Ambre","Oud"]},new:false,promo:false},
+        {id:"musc-elite",name:"Musc Élite",collection:"etoilee",price:75,volume:"100ml",family:"Musqué",
+         desc:"Silhouette nette et moderne. Musc propre, touches florales discrètes.",
+         notes:{top:["Néroli","Bergamote"],heart:["Musc","Iris"],base:["Santal","Ambrette"]},new:true,promo:false},
+        {id:"ambre-royal",name:"Ambre Royal",collection:"royale",price:105,volume:"100ml",family:"Ambré",
+         desc:"Ambre éclatant et texturé. Chaleur noble, profondeur persistante.",
+         notes:{top:["Safran","Orange amère"],heart:["Ambre","Labdanum"],base:["Vanille","Cèdre"]},new:false,promo:false},
+        {id:"azure-oud",name:"Azure Oud",collection:"royale",price:120,volume:"100ml",family:"Boisé/Oud",
+         desc:"Oud lumineux et propre. Fraîcheur bleue, cœur boisé, base résineuse.",
+         notes:{top:["Lavande","Citron"],heart:["Oud","Cyprès"],base:["Benjoin","Musc"]},new:false,promo:false},
+        {id:"royal-cedre",name:"Royal Cèdre",collection:"royale",price:79,volume:"50ml",family:"Boisé/Oud",
+         desc:"Cèdre élancé, épices sèches, sillage nette et masculin.",
+         notes:{top:["Poivre","Pamplemousse"],heart:["Cèdre","Genièvre"],base:["Patchouli","Musc"]},new:false,promo:true,promoPrice:69},
+        {id:"nuit-profonde",name:"Nuit Profonde",collection:"etoilee",price:69,volume:"50ml",family:"Oriental",
+         desc:"Nocturne enveloppant. Épices chaudes, résines, douceur mesurée.",
+         notes:{top:["Cannelle","Clou de girofle"],heart:["Encens","Jasmin"],base:["Vanille","Bois de santal"]},new:false,promo:false}
+      ];
+      const grid = document.getElementById("grid");
+      const filters = document.getElementById("filters");
+      const header = document.getElementById("header");
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const modal = document.getElementById("modal");
+      const mName = document.getElementById("mName");
+      const mMeta = document.getElementById("mMeta");
+      const mPrice = document.getElementById("mPrice");
+      const mDesc = document.getElementById("mDesc");
+      const mNotes = document.getElementById("mNotes");
+      const mFamily = document.getElementById("mFamily");
+      const mWhats = document.getElementById("mWhats");
+      const mClose = document.getElementById("mClose");
+      const mAdd = document.getElementById("mAdd");
+      const mImg = document.getElementById("mImg");
+      const qtyMinus = document.getElementById("qtyMinus");
+      const qtyPlus = document.getElementById("qtyPlus");
+      const qtyVal = document.getElementById("qtyVal");
+      const cartCount = document.getElementById("cart-count");
+      let cart = 0;
+      function familyIcon(f){
+        if(f.includes("Oud")) return '<i class="fa-solid fa-tree"></i>';
+        if(f.includes("Oriental")) return '<i class="fa-solid fa-sun"></i>';
+        if(f.includes("Ambr")) return '<i class="fa-solid fa-gem"></i>';
+        return '<i class="fa-solid fa-water"></i>';
+      }
+      function render(filter="all"){
+        grid.innerHTML = "";
+        const list = D.filter(p=>{
+          if(filter==="new") return p.new;
+          if(filter==="promo") return p.promo;
+          return true;
+        });
+        list.forEach(p=>{
+          const el = document.createElement("div");
+          el.className = "product";
+          el.dataset.collection = p.collection;
+          el.dataset.new = p.new ? "1":"0";
+          el.dataset.promo = p.promo ? "1":"0";
+          el.innerHTML = `
+            <div class="thumb">
+              <div class="placeholder">${p.name.split(" ").slice(0,2).map(w=>w[0]).join("")}</div>
+              ${p.new?'<span class="badge red" style="top:44px">NOUVEAU</span>':""}
+              ${p.promo?'<span class="badge green" style="top:44px;left:auto;right:10px">PROMO</span>':""}
+            </div>
+            <div class="info">
+              <div class="name">${p.name}</div>
+              <div class="meta">${familyIcon(p.family)} <span>${p.family}</span> • <span>${p.volume}</span></div>
+              <div class="price">
+                ${p.promo?`<span class="old">${p.price}€</span><span>${p.promoPrice}€</span>`:`<span>${p.price}€</span>`}
+              </div>
+              <div class="actions-row">
+                <button class="btn-small gold" data-detail="${p.id}"><i class="fa-solid fa-eye"></i> Voir le détail</button>
+              </div>
+            </div>
+          `;
+          grid.appendChild(el);
+        });
+      }
+      function setActiveFilter(val){
+        Array.from(filters.querySelectorAll(".filter")).forEach(b=>{
+          b.classList.toggle("active", b.dataset.filter===val || (val==="all" && b.dataset.filter==="all"));
+        });
+      }
+      function openModal(p){
+        mName.textContent = p.name;
+        mMeta.textContent = `${p.volume} • ${p.family}`;
+        mPrice.innerHTML = p.promo? `<span class="old">${p.price}€</span><span>${p.promoPrice}€</span>`:`<span>${p.price}€</span>`;
+        mDesc.textContent = p.desc;
+        mNotes.innerHTML = [
+          {n:"Notes de tête",list:p.notes.top,icon:"🍃"},
+          {n:"Notes de cœur",list:p.notes.heart,icon:"💛"},
+          {n:"Notes de fond",list:p.notes.base,icon:"🌑"},
+        ].map(x=>`<span class="tag">${x.icon} ${x.n}: ${x.list.join(", ")}</span>`).join("");
+        mFamily.innerHTML = `<span class="tag">${familyIcon(p.family)} ${p.family}</span>`;
+        mImg.textContent = p.name.split(" ").slice(0,2).map(w=>w[0]).join("");
+        qtyVal.textContent = "1";
+        const msg = encodeURIComponent(`Bonjour, je souhaite commander : ${p.name}`);
+        mWhats.href = `https://wa.me/33695747500?text=${msg}`;
+        mAdd.onclick = ()=>{cart+=parseInt(qtyVal.textContent||"1",10);cartCount.textContent=cart;};
+        modal.classList.add("open");
+      }
+      function closeModal(){modal.classList.remove("open")}
+      render();
+      filters.addEventListener("click",e=>{
+        const b = e.target.closest(".filter");
+        if(!b) return;
+        const f = b.dataset.filter;
+        setActiveFilter(f);
+        render(f);
+      });
+      grid.addEventListener("click",e=>{
+        const btn = e.target.closest("[data-detail]");
+        if(!btn) return;
+        const id = btn.getAttribute("data-detail");
+        const p = D.find(x=>x.id===id);
+        if(p) openModal(p);
+      });
+      modal.addEventListener("click",e=>{if(e.target===modal) closeModal()});
+      mClose.addEventListener("click",closeModal);
+      qtyMinus.addEventListener("click",()=>{const v=Math.max(1, parseInt(qtyVal.textContent||"1",10)-1);qtyVal.textContent=String(v)});
+      qtyPlus.addEventListener("click",()=>{const v=parseInt(qtyVal.textContent||"1",10)+1;qtyVal.textContent=String(v)});
+      window.addEventListener("scroll",()=>{
+        const y = window.scrollY||document.documentElement.scrollTop;
+        header.classList.toggle("scrolled", y>10);
+      });
+      hamburger.addEventListener("click",()=>{
+        document.body.classList.toggle("mobile-open");
+      });
+      document.querySelectorAll('[data-jump]').forEach(a=>{
+        a.addEventListener("click",e=>{
+          const target = a.getAttribute("href")||"#catalogue";
+          const f = a.getAttribute("data-jump");
+          if(target.includes("#catalogue")){
+            setTimeout(()=>{
+              const val = f==="new"?"new":f==="promo"?"promo":"all";
+              setActiveFilter(val);
+              render(val);
+            },80);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
